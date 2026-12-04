@@ -81,16 +81,7 @@ VaR_project/
 ## How to Run
 
 1. **Google Colab:** Click the **Open In Colab** badge at the top of this page and run all cells.
-2. **Local Execution:**
-   ```bash
-   git clone [https://github.com/0fasana/VaR_project.git](https://github.com/0fasana/VaR_project.git)
-   cd VaR_project
-   pip install numpy pandas scipy matplotlib yfinance jupyter
-   jupyter notebook var_analysis.ipynb
-   ```
-   *Note: Set `USE_SAVED_PRICES = False` in Section 1 to fetch live market prices instead of using the cached dataset.*
 
----
 
 ## Key Assumptions & Limitations
 
