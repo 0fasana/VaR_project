@@ -105,6 +105,6 @@ VaR_project/
 
 **Abhishek Upadhyay**  
 B.Com | FRM Part I Candidate  
-[LinkedIn](https://www.linkedin.com/) *(replace with your profile URL)*
+[LinkedIn](https://www.linkedin.com//in/abhishek-upadhyay-221660277/) *(replace with your profile URL)*
 
 *Disclaimer: This project is developed for educational and quantitative research purposes only and does not constitute financial or investment advice.*
