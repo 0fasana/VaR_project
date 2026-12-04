@@ -73,36 +73,6 @@ Results are exported as CSV files and visualisations in the `outputs/` directory
 
 Python | NumPy | pandas | SciPy | Matplotlib | yfinance
 
-## How to Run
-
-**Google Colab (Recommended)**
-
-1. Open the notebook in Google Colab.
-2. Run all cells sequentially.
-3. Review the generated tables and visualisations.
-4. Access exported results in the `outputs/` directory.
-
-[Open in Google Colab](https://colab.research.google.com/github/YOUR_USERNAME/VaR_project/blob/main/var_analysis.ipynb)
-
-To analyse another portfolio, modify the `PORTFOLIO` dictionary in the Inputs section. Ensure the weights sum to 100%.
-
-## Repository Structure
-
-```text
-VaR_project/
-│
-├── var_analysis.ipynb
-├── outputs/
-│   ├── prices.csv
-│   ├── var_results.csv
-│   ├── backtest_results.csv
-│   └── generated charts and tables
-│
-├── requirements.txt
-├── .gitignore
-└── README.md
-```
-
 ## Author
 
 **Abhishek Upadhyay**  
