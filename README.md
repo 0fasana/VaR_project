@@ -79,31 +79,6 @@ Charts for each method are in `outputs/` (`parametric_var.png`, `historical_var.
 - **Backtest power:** at 99% only about 10 exceptions are expected, so the test has limited power. Kupiec checks the exception count, not whether exceptions cluster (a Christoffersen test would).
 - **Hypothetical portfolio.** Yahoo Finance data is not an official source. Not investment advice.
 
-## Repository structure
-
-```
-VaR_project/
-├── var_analysis.ipynb      # full analysis (run top to bottom)
-├── outputs/                # prices.csv, results CSVs, charts, table images
-├── requirements.txt
-├── .gitignore
-└── README.md
-```
-
-## How to run
-
-**Locally**
-
-```bash
-git clone https://github.com/YOUR_USERNAME/VaR_project.git
-cd VaR_project
-pip install -r requirements.txt
-jupyter notebook var_analysis.ipynb
-```
-
-**Google Colab:** click the badge at the top and run all cells. With `USE_SAVED_PRICES = True` the notebook uses the saved prices, so you get the same numbers as above. Set it to `False` to download fresh data (results will change slightly).
-
-To use your own portfolio, edit the `PORTFOLIO` dictionary in the Inputs cell (NSE tickers end with `.NS`, weights must sum to 1).
 
 ## Tech stack
 
