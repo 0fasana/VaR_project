@@ -1,101 +1,68 @@
-# Portfolio Value at Risk (VaR) – Indian Equity & ETF Portfolio
+# Portfolio Value at Risk: Indian Equities and ETFs
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/0fasana/VaR_project/blob/main/var_analysis.ipynb)
 
-**Historical, Parametric & Monte Carlo VaR | Expected Shortfall (ES) | Kupiec POF Backtesting**
+Historical, Parametric and Monte Carlo VaR, Expected Shortfall and Kupiec backtesting for a hypothetical ₹10 lakh NSE portfolio.
 
-A quantitative market risk analysis in Python evaluating a hypothetical **₹10,00,000 (₹10 lakh)** portfolio of Indian NSE equities and ETFs. The project benchmarks three standard Value at Risk (VaR) methodologies over a Basel-standard 10-day horizon, quantifies tail risk via Expected Shortfall, and validates model accuracy out-of-sample using Kupiec's Proportion of Failures (POF) backtest.
+**The question:** which VaR method holds up when tested against actual daily losses?
 
----
+## Key result: 1-day VaR backtest
 
-## Key Findings
+983 test days, rolling 250-day window, each estimate using only past data.
 
-*Based on 1,234 daily observations (Dec 2021 – Dec 2026) with an annualized portfolio volatility of **11.70%**.*
+| Method | Exceptions at 95% (expected 49.2) | p-value | Exceptions at 99% (expected 9.8) | p-value | 99% result |
+|---|---:|---:|---:|---:|---|
+| Historical | 60 | 0.124 | 12 | 0.501 | Not rejected |
+| Parametric | 56 | 0.326 | 18 | 0.019 | **Rejected** |
+| Monte Carlo (normal) | 56 | 0.326 | 16 | 0.070 | Not rejected (borderline) |
 
-* **Headline Convergence at 99% VaR:** All three methodologies estimate a 10-day 99% VaR of roughly **₹49,000 (~4.9% of portfolio value)**—Parametric at ₹49,022, Historical at ₹49,680, and Monte Carlo at ₹48,751.
-* **Fat Tails Exposed at 95% VaR:** Historical VaR (₹35,661) exceeds Parametric VaR (₹33,799) by ~₹1,860, reflecting empirical skewness and heavier tail losses than a normal distribution predicts.
-* **Tail Risk Beyond VaR (Expected Shortfall):** At the 99% confidence level, Expected Shortfall ranges from **₹56,210 to ₹57,905**, exceeding VaR by ₹7,400–₹8,200 across models.
-* **Drift / Mean Assumption Impact:** Excluding expected daily drift (zero-mean parametric VaR) increases the 10-day 99% VaR estimate by **₹3,746** (to ₹52,768), demonstrating conservative risk practice.
-* **Out-of-Sample Backtest (1-Day 99% VaR over 983 Trading Days):** Against ~10 expected exceptions, Parametric VaR recorded **18 exceptions** and was rejected by the Kupiec test ($p = 0.019$). Monte Carlo recorded **16 exceptions** ($p = 0.070$, borderline), while Historical Simulation recorded **12 exceptions** ($p = 0.500$, passed). All three models passed at the 95% confidence level.
+All three pass at 95%. At 99%, the two normal-distribution methods record more exceptions than Historical, which is consistent with fat tails.
 
----
+![Backtest table](outputs/backtest_table.png)
 
-## Portfolio Composition
+## 10-day 99% risk estimates
 
-| Ticker | Asset / Sector | Weight | Allocation (₹) |
-|---|---|---:|---:|
-| `NIFTYBEES.NS` | Nifty 50 ETF (Broad Market) | 20% | ₹2,00,000 |
-| `RELIANCE.NS` | Energy | 15% | ₹1,50,000 |
-| `HDFCBANK.NS` | Banking & Financials | 15% | ₹1,50,000 |
-| `TCS.NS` | Information Technology | 15% | ₹1,50,000 |
-| `GOLDBEES.NS` | Gold ETF (Safe-Haven Hedge) | 15% | ₹1,50,000 |
-| `ITC.NS` | FMCG | 10% | ₹1,00,000 |
-| `SUNPHARMA.NS` | Pharmaceuticals | 10% | ₹1,00,000 |
-| **Total** | | **100%** | **₹10,00,000** |
+| Method | VaR | Expected Shortfall |
+|---|---:|---:|
+| Historical | ₹49,680 | ₹57,905 |
+| Parametric | ₹49,022 | ₹56,498 |
+| Monte Carlo | ₹48,751 | ₹56,210 |
 
-* **Data Source:** 5 years of adjusted daily closing prices via Yahoo Finance (`yfinance`).
-* **Risk Horizon & Confidence:** 10-trading-day horizon across 90%, 95%, and 99% confidence levels.
+Setting the expected return to zero raises Parametric VaR to about ₹52,770.
 
----
+## Portfolio and data
 
-## Methodology
+| Ticker | Exposure | Weight |
+|---|---|---:|
+| NIFTYBEES.NS | Nifty 50 ETF | 20% |
+| RELIANCE.NS | Energy | 15% |
+| HDFCBANK.NS | Banking | 15% |
+| TCS.NS | IT | 15% |
+| GOLDBEES.NS | Gold ETF | 15% |
+| ITC.NS | FMCG | 10% |
+| SUNPHARMA.NS | Pharma | 10% |
 
-### 1. Parametric VaR (Variance-Covariance)
-Assumes log returns follow a normal distribution, scaling daily mean return linearly with time ($T$) and volatility with $\sqrt{T}$:
+1,234 adjusted daily closes from Yahoo Finance, 6 Dec 2021 to 4 Dec 2026. Annualised portfolio volatility: 11.70%.
 
-$$\text{VaR}_{\alpha} = -V_0 \left( \exp\left(\mu_d T + z_{1-\alpha}\sigma_d\sqrt{T}\right) - 1 \right)$$
+## Method
 
-Includes both a drift-adjusted model and a **zero-mean** ($\mu_d = 0$) regulatory variant.
+- **Historical:** overlapping 10-day returns, no distribution assumed.
+- **Parametric:** normal log returns; mean scaled by time, volatility by its square root.
+- **Monte Carlo:** 100,000 correlated multivariate normal scenarios (10,000 per day in the backtest), seed 42.
+- **Expected Shortfall:** average loss beyond the VaR threshold.
+- **Kupiec test:** checks whether the number of exceptions fits the confidence level (5% significance).
+- **Extensions:** the notebook also defines Student-t and Cornish-Fisher estimates.
 
-### 2. Historical Simulation VaR
-Non-parametric approach using empirical rolling 10-day cumulative portfolio returns. Captures historical fat tails and asset co-movements without distributional assumptions.
+## Run it
 
-### 3. Monte Carlo Simulation VaR
-Generates **100,000** correlated 10-day asset log-return scenarios drawn from a multivariate normal distribution $\mathcal{N}(\boldsymbol{\mu}T, \boldsymbol{\Sigma}T)$, converts to simple returns, and aggregates portfolio P&L.
+Open in Colab and run all cells. Keep `outputs/prices.csv` to reproduce the figures; a fresh download gives slightly different ones.
 
-### 4. Expected Shortfall (ES / CVaR)
-Measures the expected loss conditional on the loss exceeding the VaR threshold, addressing VaR's inability to capture tail severity.
+## Limitations
 
-### 5. Kupiec POF Backtesting
-Evaluates 1-day VaR accuracy out-of-sample using a **250-day rolling estimation window** (10,000 daily simulations for Monte Carlo) at a 5% significance level:
+- About 122 independent 10-day periods, so the historical 99% tail is uncertain.
+- Normality and constant covariance within a window understate tail risk and volatility clustering.
+- Only about 10 exceptions are expected at 99%, so the test has limited power.
+- Kupiec does not test whether exceptions cluster (Christoffersen would).
+- The portfolio assumes daily rebalancing to fixed weights.
 
-$$LR_{\text{POF}} = -2 \ln \left( \frac{(1-p)^{N-x} p^x}{(1-\hat{p})^{N-x} \hat{p}^x} \right) \sim \chi^2(1)$$
-
-where $p = 1 - \alpha$ is the expected exception rate, $x$ is observed exceptions over $N$ days, and $\hat{p} = x/N$. A $p$-value $< 0.05$ rejects the model.
-
----
-
-## Repository Structure
-
-```text
-VaR_project/
-├── var_analysis.ipynb        # Main analysis, backtesting, and visualization notebook
-├── outputs/
-│   ├── prices.csv            # Cached adjusted closing prices for exact reproducibility
-│   └── *.png / *.csv         # Generated VaR/ES tables, P&L distributions, and backtest charts
-└── README.md
-```
-
----
-
-## How to Run
-
-1. **Google Colab:** Click the **Open In Colab** badge at the top of this page and run all cells.
-
-
-## Key Assumptions & Limitations
-
-* **Return Aggregation:** Daily asset simple returns are weighted assuming daily rebalancing to fixed target weights, then converted to log returns for multi-day compounding.
-* **Overlapping Windows:** Rolling 10-day historical windows share 9 of 10 days, yielding ~122 non-overlapping observations over 5 years and increasing tail-quantile estimation variance.
-* **Distributional & Volatility Stationarity:** Parametric and Monte Carlo models assume multivariate normality and constant covariance within each estimation window, underestimating volatility clustering during stress regimes.
-* **Backtest Scope:** Backtesting evaluates 1-day VaR rather than 10-day VaR to preserve sample size ($N = 983$). Kupiec's POF test checks unconditional coverage (exception frequency) but does not test for exception clustering (conditional coverage).
-
----
-
-## Author
-
-**Abhishek Upadhyay**  
-B.Com | FRM Part I Candidate  
-[LinkedIn](https://www.linkedin.com//in/abhishek-upadhyay-221660277/)
-
-*Disclaimer: This project is developed for educational and quantitative research purposes only and does not constitute financial or investment advice.*
+*For learning purposes only. Not investment advice.*
