@@ -18,8 +18,6 @@ Historical, Parametric and Monte Carlo VaR, Expected Shortfall and Kupiec backte
 
 All three pass at 95%. At 99%, the two normal-distribution methods record more exceptions than Historical, which is consistent with fat tails.
 
-![Backtest table](outputs/backtest_table.png)
-
 ## 10-day 99% risk estimates
 
 | Method | VaR | Expected Shortfall |
