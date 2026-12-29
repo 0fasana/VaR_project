@@ -45,9 +45,6 @@ All three pass at 95%. At 99%, the two normal-distribution methods record more e
 - **Kupiec test:** checks whether the number of exceptions fits the confidence level (5% significance).
 - **Extensions:** the notebook also defines Student-t and Cornish-Fisher estimates.
 
-## Run it
-Open in Colab and run all cells. Keep `outputs/prices.csv` to reproduce the figures; a fresh download gives slightly different ones.
-
 ## Limitations
 - About 122 independent 10-day periods, so the historical 99% tail is uncertain.
 - Normality and constant covariance within a window understate tail risk and volatility clustering.
